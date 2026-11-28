@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Counterexample to two Ufnarovski–Åhlander conjectures on the arithmetic derivative"
+  description: >-
+    Ufnarovski and Åhlander (J. Integer Sequences 6 (2003), Article 03.3.3) conjecture that x′ = 1 has only primes as
+    positive rational solutions (Conjecture 12), and that for a prime p the equation n′ = n + p^p has no natural
+    solutions except n = q·p^p with q prime (Conjecture 13). Both are false: n = 1945086 = 2·3·11·13·2267 has
+    n′ = 1948211 = n + 5^5 and 5 ∤ n, and x = 1945086/3125 has x′ = 1 and is not an integer.
+    The arithmetic derivative is defined computably as Σ n/p over the prime factors of n with multiplicity, and the
+    Leibniz rule, D(p) = 1 and the quotient rule on ℚ>0 are proved, so the formal statements match the source.
+    Production: the counterexample and this Lean formalization were produced by AI agents (Claude, Anthropic) in a
+    project run by Doug Phillips. He set the goals, directed the work and is responsible for this entry, but he did not
+    independently verify the mathematics. Correctness of the stated theorems rests on the kernel checks recorded
+    here. No human mathematician has reviewed the work.
+  authors:
+    - "Doug Phillips"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Doug Phillips"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11Y55"]
+
+sources:
+  - title: "How to differentiate a number"
+    authors:
+      - "V. Ufnarovski"
+      - "B. Åhlander"
+    type: "article"
+    location: "Journal of Integer Sequences 6 (2003), Article 03.3.3"
+    relationship: formalizes
+    note: "Conjecture 12 (x′ = 1 has only primes as positive rational solutions) and Conjecture 13 (n′ = n + p^p)."
+
+status:
+  scope: >-
+    Both negations are proved in full with the explicit witness, together with D(p) = 1, the Leibniz rule, and
+    agreement of the rational extension with (a′b − ab′)/b² for every representation a/b with a, b > 0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean 4 v4.36.0 with Mathlib (commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842); Mathlib's
+        Nat.primeFactorsList simproc for the factorisation; #print axioms.
+      cost:
+        wall_time: "one agent session"
+        spend_usd: "subscription-based"
+        hardware: "local machine (Apple silicon laptop)"
+      prompting_notes: "The human set goals; the agents proposed, ran and checked the mathematics."
+  spend_usd: "subscription-based"
+  notes: "Directed by Doug Phillips."
+
+fidelity:
+  divergences: >-
+    The rational derivative adQ is defined on all of ℚ through x.num.natAbs and x.den; it is only meaningful for
+    x > 0, which is the domain of Conjecture 12 and is assumed in the statement. In Conjecture 13, q ranges over ℕ.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "The witness was checked in exact arithmetic before formalization. No human mathematical review."
+
+alignment:
+  namespace: "UADerivative"
+  statements:
+    - source: "Definition of the arithmetic derivative (D(p) = 1)"
+      lean: "UADerivative.ad_prime"
+      module: "Challenge"
+      status: proved
+    - source: "Definition of the arithmetic derivative (Leibniz rule)"
+      lean: "UADerivative.ad_mul"
+      module: "Challenge"
+      status: proved
+    - source: "Extension to positive rationals, (a/b)′ = (a′b − ab′)/b²"
+      lean: "UADerivative.adQ_div"
+      module: "Challenge"
+      status: proved
+    - source: "Ufnarovski–Åhlander 2003, Conjecture 13"
+      lean: "UADerivative.disproof_conj13"
+      module: "Challenge"
+      status: proved
+      note: "Negation: p = 5, n = 1945086."
+    - source: "Ufnarovski–Åhlander 2003, Conjecture 12"
+      lean: "UADerivative.disproof_conj12"
+      module: "Challenge"
+      status: proved
+      note: "Negation: x = 1945086/3125."
+
+acknowledgements: "Mathlib."

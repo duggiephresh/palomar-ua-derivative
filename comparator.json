@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UADerivative.ad_prime",
+    "UADerivative.ad_mul",
+    "UADerivative.adQ_div",
+    "UADerivative.disproof_conj13",
+    "UADerivative.disproof_conj12"
+  ],
+  "definition_names": [
+    "UADerivative.ad",
+    "UADerivative.adQ"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
